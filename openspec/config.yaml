@@ -1,0 +1,8 @@
+schema: spec-driven
+context: |
+  Language: Russian
+  All artifacts must be written in Russian.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+  money-home — PWA на Vue 3, TypeScript и Pinia. Валюта — рубли.
+  Продуктовые правила описаны в docs/SPEC.md. Используй только нужный раздел.
+  Соблюдай FSD, импортируй через публичный API среза. Чистые функции проверяй в Vitest.

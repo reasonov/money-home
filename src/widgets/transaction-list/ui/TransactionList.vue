@@ -11,6 +11,7 @@ import {
 import { ALL_ACCOUNTS_ID, useAccountStore } from '@/entities/account'
 import { CategoryIcon, splitCategorySections, useCategoryStore } from '@/entities/category'
 import {
+  createTransactionSearch,
   statsSummary,
   type Transaction,
   type TransactionKind,
@@ -143,8 +144,10 @@ function matchesKind(item: Transaction, selected: KindFilter[]): boolean {
   })
 }
 
+const search = computed(() => createTransactionSearch(query.value))
+
 const filtered = computed(() => {
-  const needle = query.value.trim().toLowerCase()
+  const matches = search.value
   const selected = selectedKinds.value
   return props.items.filter((item) => {
     if (!matchesKind(item, selected)) {
@@ -166,13 +169,7 @@ const filtered = computed(() => {
     ) {
       return false
     }
-    if (needle) {
-      const haystack = `${item.title ?? ''} ${item.categoryName ?? ''} ${item.notes ?? ''}`.toLowerCase()
-      if (!haystack.includes(needle)) {
-        return false
-      }
-    }
-    return true
+    return matches(item)
   })
 })
 
@@ -294,7 +291,7 @@ const showAuthor = computed(
           </optgroup>
         </AppSelect>
       </div>
-      <AppInput id="tx-query" v-model="query" size="medium" placeholder="Поиск" />
+      <AppInput id="tx-query" v-model="query" size="medium" placeholder="Поиск по тексту или сумме" />
     </div>
 
     <p v-if="groups.length" class="total">

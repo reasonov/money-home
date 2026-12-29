@@ -1,4 +1,5 @@
 export { useTransactionStore } from './model/store'
+export { createTransactionSearch } from './lib/transactionSearch'
 export { matchOperationsByAmount } from './lib/amountMatches'
 export { default as SplitRemainderFields } from './ui/SplitRemainderFields.vue'
 export {
